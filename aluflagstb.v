@@ -18,20 +18,31 @@ alu dut(
 
 initial begin
 
-    a = 8'd10;
-    b = 8'd15;
+    a = 8'h91;
+    b = 8'h71;
 
-    $monitor("a=%d b=%d sel=%b c=%d zf=%b cf=%b of=%b",
+    $monitor("a=%h b=%h sel=%b c=%h ZF=%b CF=%b OF=%b",
               a,b,sel,c,zf,cf,of);
 
-    sel = 3'b000; #10;
-    sel = 3'b001; #10;
-    sel = 3'b010; #10;
-    sel = 3'b011; #10;
-    sel = 3'b100; #10;
-    sel = 3'b101; #10;
-    sel = 3'b110; #10;
-    sel = 3'b111; #10;
+    sel = 3'b000; #10;  // Addition
+    sel = 3'b001; #10;  // Subtraction
+    sel = 3'b010; #10;  // AND
+    sel = 3'b011; #10;  // OR
+    sel = 3'b100; #10;  // XOR
+    sel = 3'b101; #10;  // Shift Left
+    sel = 3'b110; #10;  // Shift Right
+
+    // Test zero flag
+    a = 8'h0F;
+    b = 8'hF0;
+    sel = 3'b010;
+    #10;
+
+    // Test subtraction borrow
+    a = 8'h20;
+    b = 8'h71;
+    sel = 3'b001;
+    #10;
 
     $finish;
 
