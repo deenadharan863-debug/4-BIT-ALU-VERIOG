@@ -1,0 +1,91 @@
+$date
+	Mon Dec 28 09:26:03 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb $end
+$var wire 1 ! zf $end
+$var wire 1 " of $end
+$var wire 1 # cf $end
+$var wire 8 $ c [7:0] $end
+$var reg 8 % a [7:0] $end
+$var reg 8 & b [7:0] $end
+$var reg 3 ' sel [2:0] $end
+$scope module dut $end
+$var wire 8 ( a [7:0] $end
+$var wire 8 ) b [7:0] $end
+$var wire 3 * sel [2:0] $end
+$var reg 8 + c [7:0] $end
+$var reg 1 # cf $end
+$var reg 1 " of $end
+$var reg 16 , product [15:0] $end
+$var reg 9 - temp [8:0] $end
+$var reg 1 ! zf $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b11001 -
+b0 ,
+b11001 +
+b0 *
+b1111 )
+b1010 (
+b0 '
+b1111 &
+b1010 %
+b11001 $
+0#
+0"
+0!
+$end
+#10
+1#
+b0 -
+b11111011 $
+b11111011 +
+b1 '
+b1 *
+#20
+0#
+b1010 $
+b1010 +
+b10 '
+b10 *
+#30
+b1111 $
+b1111 +
+b11 '
+b11 *
+#40
+b101 $
+b101 +
+b100 '
+b100 *
+#50
+b1010 $
+b1010 +
+b101 '
+b101 *
+#60
+1!
+b0 $
+b0 +
+b110 '
+b110 *
+#70
+b10010110 $
+b10010110 +
+b10010110 ,
+0!
+b111 '
+b111 *
+#80
