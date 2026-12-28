@@ -6,7 +6,6 @@ module alu(
 );
 
 reg [8:0] temp;
-reg [15:0] product;
 
 always @(*) begin
 
@@ -15,7 +14,6 @@ always @(*) begin
     cf = 1'b0;
     of = 1'b0;
     temp = 9'b0;
-    product = 16'b0;
 
     case(sel)
 
@@ -27,10 +25,11 @@ always @(*) begin
             of = (~(a[7]^b[7])) & (c[7]^a[7]);
         end
 
-        // Subtraction
+        // Subtraction using 2's complement
         3'b001: begin
-            c = a - b;
-            cf = (a < b);
+            temp = {1'b0,a} + {1'b0,~b} + 9'd1;
+            c = temp[7:0];
+            cf = ~temp[8];
             of = (a[7]^b[7]) & (c[7]^a[7]);
         end
 
@@ -49,28 +48,16 @@ always @(*) begin
             c = a ^ b;
         end
 
-        // Modulus
+        // Shift Left
         3'b101: begin
-            if(b != 0)
-                c = a % b;
-            else
-                c = 8'b0;
+            c = a << 1;
+            cf = a[7];
         end
 
-        // Division
+        // Shift Right
         3'b110: begin
-            if(b != 0)
-                c = a / b;
-            else
-                c = 8'b0;
-        end
-
-        // Multiplication
-        3'b111: begin
-            product = {8'b0,a} * {8'b0,b};
-            c = product[7:0];
-            cf = |product[15:8];
-            of = |product[15:8];
+            c = a >> 1;
+            cf = a[0];
         end
 
         default: begin
